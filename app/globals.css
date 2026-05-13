@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-space: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: light;
+  --color-canvas: 245 247 250;
+  --color-raised: 255 255 255;
+  --color-panel: 239 244 248;
+  --color-border: 205 216 226;
+  --color-ink: 15 23 42;
+  --color-muted: 71 85 105;
+  --color-soft: 100 116 139;
+  --color-accent: 14 165 233;
+  --color-accent-2: 20 184 166;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: 3 7 18;
+  --color-raised: 11 18 32;
+  --color-panel: 15 23 42;
+  --color-border: 38 54 76;
+  --color-ink: 226 232 240;
+  --color-muted: 148 163 184;
+  --color-soft: 100 116 139;
+  --color-accent: 56 189 248;
+  --color-accent-2: 45 212 191;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    linear-gradient(rgb(var(--color-canvas) / 0.92), rgb(var(--color-canvas) / 0.92)),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgb(var(--color-accent) / 0.28);
+  color: rgb(var(--color-ink));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-canvas));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border));
+  border: 3px solid rgb(var(--color-canvas));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-accent));
+}
+
+.section-shell {
+  @apply max-w-6xl mx-auto px-5 sm:px-8;
+}
+
+.eyebrow {
+  @apply text-xs font-mono uppercase tracking-[0.28em] text-accent;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, rgb(var(--color-accent)), rgb(var(--color-accent-2)) 55%, rgb(var(--color-ink)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgb(var(--color-raised) / 0.88), rgb(var(--color-panel) / 0.62));
+  border: 1px solid rgb(var(--color-border) / 0.78);
+  box-shadow: 0 24px 80px rgb(2 8 23 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.36);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass-card {
+  background: linear-gradient(145deg, rgb(var(--color-raised) / 0.76), rgb(var(--color-panel) / 0.42));
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.36), inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-6px) rotateX(1.6deg) rotateY(-1.6deg);
+  border-color: rgb(var(--color-accent) / 0.48);
+  box-shadow: 0 30px 90px rgb(2 132 199 / 0.18);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.grid-glow {
+  background-image:
+    linear-gradient(rgb(var(--color-border) / 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-border) / 0.25) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at center, black 0%, black 42%, transparent 78%);
+}
+
+.code-shadow {
+  box-shadow:
+    0 28px 90px rgb(2 8 23 / 0.24),
+    0 0 0 1px rgb(var(--color-border) / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.dark .code-shadow {
+  box-shadow:
+    0 30px 110px rgb(0 0 0 / 0.48),
+    0 0 0 1px rgb(var(--color-border) / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
